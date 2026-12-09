@@ -1,16 +1,92 @@
-# React + Vite
+# FE16 - React Refs, DOM Access, and Controlled vs. Uncontrolled Components
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Task
 
-Currently, two official plugins are available:
+This project is part of the Bloomrix Software Engineering internship — React JS track.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The task was to build an application that demonstrates practical use of React refs and covers the following concepts:
 
-## React Compiler
+- Introduction to refs and useRef
+- Accessing DOM elements
+- Managing focus
+- Controlled and uncontrolled inputs
+- Storing mutable values with useRef
+- Difference between useState and useRef
+- Refs and component re-rendering
+- Forwarding refs with forwardRef
+- Scroll management using refs
+- DOM measurements using getBoundingClientRect
+- Media control using refs
+- Reusable components that support refs
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technology Used
 
-## Expanding the ESLint configuration
+- **React 19** — UI library
+- **Vite 8** — build tool and dev server
+- **JavaScript (ES6+)** — language
+- **CSS** — styling (no external CSS framework)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project Structure
+
+```
+assessment-fe16/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── ControlledInput.jsx      # Controlled input using useState
+│   │   ├── UncontrolledInput.jsx    # Uncontrolled input using useRef
+│   │   ├── MultiFieldForm.jsx       # Multi-field form with auto-focus on first invalid field
+│   │   ├── SearchInput.jsx          # Search input with automatic focus on mount
+│   │   ├── ScrollToSection.jsx      # Scroll to section using scrollIntoView
+│   │   ├── DimensionTracker.jsx     # Track DOM element dimensions using ResizeObserver
+│   │   ├── VideoControl.jsx         # Video play/pause/mute/restart using ref
+│   │   ├── MutableRef.jsx           # Mutable value stored in ref without re-rendering
+│   │   ├── LabeledInput.jsx         # Reusable input component built with forwardRef
+│   │   └── ForwardRefDemo.jsx       # Demo showing forwarded refs in action
+│   ├── App.jsx                      # Root component with sidebar navigation
+│   ├── main.jsx                     # App entry point
+│   └── index.css                    # Global styles
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## How to Run
+
+**1. Install dependencies**
+
+```bash
+npm install
+```
+
+**2. Start the development server**
+
+```bash
+npm run dev
+```
+
+**3. Open in browser**
+
+```
+http://localhost:5173
+```
+
+**4. Build for production**
+
+```bash
+npm run build
+```
+
+## Demos
+
+| Demo | Concept |
+|---|---|
+| Controlled Input | useState drives the input value |
+| Uncontrolled Input | DOM holds the value, ref reads it on demand |
+| Multi-Field Form | Auto-focuses the first invalid field on submit |
+| Search Input | useEffect auto-focuses the input on mount |
+| Scroll to Section | scrollIntoView with smooth behavior via refs |
+| DOM Dimensions | getBoundingClientRect and ResizeObserver via ref |
+| Video Control | play, pause, mute, restart via HTMLMediaElement ref |
+| Mutable Ref | useRef stores values without triggering re-renders |
+| Forward Ref | forwardRef passes ref through a component to its DOM node |
