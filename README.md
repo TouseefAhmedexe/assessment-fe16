@@ -1,4 +1,4 @@
-# FE16 - React Refs, DOM Access, and Controlled vs. Uncontrolled Components.
+# FE16 - React Refs, DOM Access, and Controlled vs. Uncontrolled Components
 
 ## Task
 
