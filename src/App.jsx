@@ -1,122 +1,55 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import ControlledInput from './components/ControlledInput';
+import UncontrolledInput from './components/UncontrolledInput';
+import MultiFieldForm from './components/MultiFieldForm';
+import SearchInput from './components/SearchInput';
+import ScrollToSection from './components/ScrollToSection';
+import DimensionTracker from './components/DimensionTracker';
+import VideoControl from './components/VideoControl';
+import MutableRef from './components/MutableRef';
+import ForwardRefDemo from './components/ForwardRefDemo';
+
+const sections = [
+  { id: 'controlled', label: 'Controlled Input', component: <ControlledInput /> },
+  { id: 'uncontrolled', label: 'Uncontrolled Input', component: <UncontrolledInput /> },
+  { id: 'multiform', label: 'Multi-Field Form', component: <MultiFieldForm /> },
+  { id: 'search', label: 'Search Focus', component: <SearchInput /> },
+  { id: 'scroll', label: 'Scroll to Section', component: <ScrollToSection /> },
+  { id: 'dimensions', label: 'DOM Dimensions', component: <DimensionTracker /> },
+  { id: 'video', label: 'Video Control', component: <VideoControl /> },
+  { id: 'mutable', label: 'Mutable Ref', component: <MutableRef /> },
+  { id: 'forwardref', label: 'Forward Ref', component: <ForwardRefDemo /> },
+];
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [active, setActive] = useState('controlled');
+
+  const current = sections.find((s) => s.id === active);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <div className="app">
+      <header className="app-header">
+        <h1>FE16 — React Refs</h1>
+      </header>
+      <div className="app-layout">
+        <nav className="app-nav">
+          {sections.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              className={s.id === active ? 'nav-btn active' : 'nav-btn'}
+              onClick={() => setActive(s.id)}
+            >
+              {s.label}
+            </button>
+          ))}
+        </nav>
+        <main className="app-main">
+          {current.component}
+        </main>
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;
